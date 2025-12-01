@@ -1,0 +1,43 @@
+<!--index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">{{motto}}</text>
+  </view>
+
+  <view class="price-info" wx:if="{{latestPrice}}">
+    <view class="latest-price">
+      <text class="label">最新价格:</text>
+      <text class="value">¥{{latestPrice.price}}/斤</text>
+      <text class="date">({{latestPrice.date}})</text>
+    </view>
+    <view class="trend">
+      <text class="label">趋势:</text>
+      <text class="value {{latestPrice.trend}}">{{latestPrice.trend === 'up' ? '↑ 上涨' : latestPrice.trend === 'down' ? '↓ 下跌' : '→ 平稳'}}</text>
+    </view>
+  </view>
+
+  <view class="chart-container">
+    <view class="chart-title">近30天价格走势</view>
+    <!-- 使用自定义图表组件 -->
+    <chart chartData="{{chartData}}" />
+  </view>
+
+  <view class="data-table">
+    <view class="table-header">
+      <text class="date-col">日期</text>
+      <text class="price-col">价格(元/斤)</text>
+      <text class="type-col">类型</text>
+    </view>
+    <scroll-view scroll-y="true" class="table-body">
+      <view class="table-row" wx:for="{{prices}}" wx:key="date">
+        <text class="date-col">{{item.date}}</text>
+        <text class="price-col">¥{{item.price}}</text>
+        <text class="type-col">{{item.type}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="user-section" wx:if="{{!hasUserInfo && canIUseGetUserProfile}}">
+    <button class="userinfo-button" bindtap="getUserProfile">获取头像昵称</button>
+  </view>
+</view>

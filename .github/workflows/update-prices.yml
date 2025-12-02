@@ -1,0 +1,31 @@
+name: Update Egg Prices Data
+on:
+  schedule:
+    - cron: '0 1 * * *'  # 每天UTC时间1点运行(北京时间9点)
+  workflow_dispatch:     # 允许手动触发
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+          
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          
+      - name: Run crawler and save data
+        run: |
+          python crawler/save_prices.py
+          
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: .
+          keep_files: true

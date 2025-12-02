@@ -15,6 +15,7 @@ App({
   },
   globalData: {
     userInfo: null,
-    apiUrl: 'http://localhost:5000/api'  // 后端API地址
+    // 修改为 GitHub Pages 的地址，部署时需要替换为实际的用户名和仓库名
+    apiUrl: 'https://<your-github-username>.github.io/<repository-name>/data'
   }
 })

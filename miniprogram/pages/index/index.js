@@ -29,7 +29,7 @@ Page({
   loadPriceData(callback) {
     // 修改为直接获取 prices_data.json 文件
     wx.request({
-      url: `${app.globalData.apiUrl}/prices_data.json`,
+      url: `${app.globalData.apiUrl}/prices`,
       success: (res) => {
         if (res.data.success) {
           this.setData({
@@ -60,7 +60,7 @@ Page({
     
     // 加载最新价格数据
     wx.request({
-      url: `${app.globalData.apiUrl}/latest_data.json`,
+      url: `${app.globalData.apiUrl}/latest`,
       success: (res) => {
         if (res.data.success) {
           this.setData({

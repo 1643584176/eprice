@@ -16,6 +16,8 @@ App({
   globalData: {
     userInfo: null,
     // GitHub Pages 的地址
-    apiUrl: 'https://1643584176.github.io/eprice/data'
+    // apiUrl: 'https://1643584176.github.io/eprice/data'
+    apiUrl: 'http://127.0.0.1:5000/api'
+
   }
 })

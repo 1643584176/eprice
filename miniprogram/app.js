@@ -15,7 +15,7 @@ App({
   },
   globalData: {
     userInfo: null,
-    // 修改为 GitHub Pages 的地址，部署时需要替换为实际的用户名和仓库名
-    apiUrl: 'https://<your-github-username>.github.io/<repository-name>/data'
+    // GitHub Pages 的地址
+    apiUrl: 'https://1643584176.github.io/eprice/data'
   }
 })

@@ -26,7 +26,7 @@ Page({
     this.loadPriceData()
   },
 
-  loadPriceData() {
+  loadPriceData(callback) {
     // 修改为直接获取 prices_data.json 文件
     wx.request({
       url: `${app.globalData.apiUrl}/prices_data.json`,
@@ -50,6 +50,11 @@ Page({
           title: '网络请求失败',
           icon: 'error'
         })
+      },
+      complete: () => {
+        if (callback && typeof callback === 'function') {
+          callback();
+        }
       }
     })
     
@@ -61,6 +66,11 @@ Page({
           this.setData({
             latestPrice: res.data.data
           })
+        }
+      },
+      complete: () => {
+        if (callback && typeof callback === 'function') {
+          callback();
         }
       }
     })
@@ -102,5 +112,21 @@ Page({
   onShow() {
     // 页面显示时重新加载数据
     this.loadPriceData();
+  },
+
+  refreshData() {
+    wx.showLoading({
+      title: '正在刷新数据...',
+    })
+    
+    // 重新加载数据
+    this.loadPriceData(() => {
+      // 数据加载完成后的回调
+      wx.hideLoading()
+      wx.showToast({
+        title: '刷新成功',
+        icon: 'success'
+      })
+    })
   }
 })

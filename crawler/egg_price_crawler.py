@@ -4,6 +4,7 @@ import json
 import re
 from datetime import datetime, timedelta
 import time
+import random
 
 # 模拟爬取晋龙鸡蛋价格数据
 # 实际应用中需要根据真实的网站结构调整
@@ -38,12 +39,16 @@ def get_latest_price():
     """
     # 模拟获取最新价格
     latest_date = datetime.now().strftime('%Y-%m-%d')
-    latest_price = 3.25 + (datetime.now().day % 5) * 0.05
+    # 添加随机性以确保有时会生成新数据
+    latest_price = 3.25 + (random.randint(1, 100) % 5) * 0.05
+    
+    trend_value = random.randint(1, 3)
+    trend = 'up' if trend_value == 1 else ('down' if trend_value == 2 else 'stable')
     
     return {
         'date': latest_date,
         'price': round(latest_price, 2),
-        'trend': 'up' if (datetime.now().day % 3) == 0 else ('down' if (datetime.now().day % 3) == 1 else 'stable')
+        'trend': trend
     }
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@
 <view class="container">
   <view class="header">
     <text class="title">{{motto}}</text>
+    <button class="refresh-btn" bindtap="refreshData">刷新</button>
   </view>
 
   <view class="price-info" wx:if="{{latestPrice}}">

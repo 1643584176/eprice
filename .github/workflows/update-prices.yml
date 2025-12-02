@@ -19,7 +19,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           
-      - name: Run crawler and save data
+      - name: Run crawler and save data with retry logic
         run: |
           python crawler/save_prices.py
           
